@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Контакты — Доброе дело</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">Доброе дело</div>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="about.html">О фонде</a></li>
+            <li><a href="projects.html">Проекты</a></li>
+            <li><a href="news.html">Новости</a></li>
+            <li><a href="help.html">Как помочь</a></li>
+            <li><a href="reports.html">Отчёты</a></li>
+            <li><a href="donate.html">Пожертвования</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="page-header">
+    <div class="page-header-content">
+        <h1>Контакты</h1>
+        <p>Свяжитесь с нами любым удобным способом</p>
+    </div>
+</section>
+
+<section>
+    <div class="contacts-container">
+        <div class="contacts-info">
+            <div class="contact-card-large">
+                <h2>Адрес</h2>
+                <p>г. Москва, ул. Добрая, д. 15, офис 301</p>
+                <p>Индекс: 127006</p>
+                <p>Время работы: пн-пт с 10:00 до 19:00</p>
+            </div>
+            
+            <div class="contact-card-large">
+                <h2>Телефоны</h2>
+                <p>+7 (495) 123-45-67 (приёмная)</p>
+                <p>+7 (495) 123-45-68 (бухгалтерия)</p>
+                <p>8-800-555-35-35 (горячая линия, бесплатно)</p>
+            </div>
+            
+            <div class="contact-card-large">
+                <h2>Email</h2>
+                <p>info@dobroedelo.ru — общие вопросы</p>
+                <p>press@dobroedelo.ru — для СМИ</p>
+                <p>volunteer@dobroedelo.ru — для волонтёров</p>
+            </div>
+            
+            <div class="contact-card-large">
+                <h2>Реквизиты</h2>
+                <p>Полное наименование: Благотворительный фонд «Доброе дело»</p>
+                <p>ИНН 7701234567 / КПП 770101001</p>
+                <p>ОГРН 1157700012345</p>
+                <p>Расчётный счёт: 40702810123456789012</p>
+                <p>Банк: ПАО Сбербанк г. Москва</p>
+                <p>БИК 044525225</p>
+                <p>Корреспондентский счёт: 30101810400000000225</p>
+            </div>
+        </div>
+        
+        <div class="contacts-form">
+            <div class="form-card">
+                <h3>Напишите нам</h3>
+                <form id="contact-form">
+                    <input type="text" placeholder="Ваше имя" required>
+                    <input type="email" placeholder="Ваш Email" required>
+                    <input type="text" placeholder="Тема сообщения" required>
+                    <textarea rows="5" placeholder="Ваше сообщение" required></textarea>
+                    <button type="submit">Отправить сообщение</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Благотворительный фонд «Доброе дело»</p>
+    <p>Разработчик: ГАПОУ КК ЛСПК</p>
+</footer>
+
+<script>
+    const contactForm = document.getElementById('contact-form');
+    if(contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = this.querySelector('input[placeholder*="Имя"]').value;
+            showNotification(`${name}, спасибо за ваше сообщение! Мы свяжемся с вами в ближайшее время.`);
+            this.reset();
+        });
+    }
+    
+    function showNotification(message) {
+        const existingToast = document.querySelector('.toast-notify');
+        if(existingToast) existingToast.remove();
+        
+        const toast = document.createElement('div');
+        toast.className = 'toast-notify';
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>

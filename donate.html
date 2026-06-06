@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Пожертвования — Доброе дело</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">Доброе дело</div>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="about.html">О фонде</a></li>
+            <li><a href="projects.html">Проекты</a></li>
+            <li><a href="news.html">Новости</a></li>
+            <li><a href="help.html">Как помочь</a></li>
+            <li><a href="reports.html">Отчёты</a></li>
+            <li><a href="donate.html">Пожертвования</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="page-header">
+    <div class="page-header-content">
+        <h1>Пожертвования</h1>
+        <p>Выберите удобный способ поддержать наш фонд</p>
+    </div>
+</section>
+
+<section>
+    <div class="donate-container">
+        <div class="donate-info">
+            <h2>Почему важно поддерживать фонд?</h2>
+            <p>Ваше пожертвование помогает детям получать необходимое лечение, семьям — не оставаться без поддержки в трудной ситуации, а бездомным животным — обрести новый дом и заботу.</p>
+            <p>Мы гарантируем полную прозрачность расходования средств. Каждый рубль идёт на реализацию наших благотворительных программ.</p>
+            <div class="donate-banks">
+                <h3>Банковские реквизиты</h3>
+                <p>Благотворительный фонд «Доброе дело»<br>
+                ИНН 7701234567 / КПП 770101001<br>
+                Расчётный счёт: 40702810123456789012<br>
+                Банк: ПАО Сбербанк г. Москва<br>
+                БИК 044525225<br>
+                Корреспондентский счёт: 30101810400000000225</p>
+            </div>
+        </div>
+        
+        <div class="donate-forms">
+            <div class="form-card">
+                <h3>Разовое пожертвование</h3>
+                <form class="donation-form-simple">
+                    <input type="text" placeholder="Ваше имя" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="number" placeholder="Сумма в рублях" min="10" required>
+                    <button type="submit">Пожертвовать</button>
+                </form>
+            </div>
+            
+            <div class="form-card">
+                <h3>С выбором проекта</h3>
+                <form class="donation-form-multistep">
+                    <select required>
+                        <option value="">Выберите проект</option>
+                        <option>Помощь детям</option>
+                        <option>Поддержка семей</option>
+                        <option>Помощь животным</option>
+                    </select>
+                    <input type="number" placeholder="Сумма в рублях" min="10" required>
+                    <button type="submit">Продолжить</button>
+                </form>
+            </div>
+            
+            <div class="form-card">
+                <h3>Быстрый выбор суммы</h3>
+                <div class="amounts">
+                    <button type="button" data-amount="300">300 рублей</button>
+                    <button type="button" data-amount="500">500 рублей</button>
+                    <button type="button" data-amount="1000">1000 рублей</button>
+                </div>
+                <form class="donation-form-custom" style="margin-top:15px;">
+                    <input type="number" id="customAmount" placeholder="Другая сумма" min="10">
+                    <button type="submit">Помочь</button>
+                </form>
+            </div>
+            
+            <div class="form-card">
+                <h3>Регулярная помощь</h3>
+                <form class="donation-form-recurring">
+                    <input type="text" placeholder="Ваше имя" required>
+                    <select required>
+                        <option>Ежемесячно</option>
+                        <option>Ежеквартально</option>
+                        <option>Разово</option>
+                    </select>
+                    <input type="number" placeholder="Сумма в рублях" min="10" required>
+                    <button type="submit">Подключить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Благотворительный фонд «Доброе дело»</p>
+    <p>Разработчик: ГАПОУ КК ЛСПК</p>
+</footer>
+
+<script>
+    function showNotification(message) {
+        const existingToast = document.querySelector('.toast-notify');
+        if(existingToast) existingToast.remove();
+        
+        const toast = document.createElement('div');
+        toast.className = 'toast-notify';
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+
+    const forms = document.querySelectorAll('form');
+    forms.forEach(form => {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (form.classList.contains('donation-form-simple')) {
+                const name = form.querySelector('input[placeholder*="Имя"]')?.value || 'Друг';
+                const amount = form.querySelector('input[type="number"]')?.value;
+                const donationAmount = amount ? amount + ' рублей' : 'сумму';
+                showNotification(`Спасибо, ${name}! Ваше пожертвование ${donationAmount} принято. Добро возвращается!`);
+                form.reset();
+            }
+            else if (form.classList.contains('donation-form-multistep')) {
+                const projectSelect = form.querySelector('select');
+                const amountInput = form.querySelector('input[type="number"]');
+                const projectName = projectSelect.value;
+                const donationAmount = amountInput.value ? amountInput.value + ' рублей' : 'сумму';
+                if(!projectSelect.value) {
+                    showNotification('Пожалуйста, выберите проект для помощи');
+                    return;
+                }
+                showNotification(`Благодарим! ${donationAmount} будет направлено на проект "${projectName}". Спасибо за ваше добро!`);
+                form.reset();
+            }
+            else if (form.classList.contains('donation-form-custom')) {
+                const customInput = document.getElementById('customAmount');
+                let amount = customInput.value;
+                if(!amount || amount <= 0) {
+                    showNotification('Пожалуйста, введите сумму пожертвования');
+                    return;
+                }
+                const donationAmount = amount + ' рублей';
+                showNotification(`Спасибо за пожертвование ${donationAmount}! Каждая копейка идёт на добрые дела.`);
+                customInput.value = '';
+            }
+            else if (form.classList.contains('donation-form-recurring')) {
+                const nameField = form.querySelector('input[placeholder="Имя"]');
+                const periodSelect = form.querySelector('select');
+                const amountField = form.querySelector('input[placeholder*="Сумма"]');
+                const name = nameField.value || 'Добрый человек';
+                const period = periodSelect.value;
+                const amount = amountField.value;
+                if(!amount || amount <= 0) {
+                    showNotification('Укажите сумму регулярной помощи');
+                    return;
+                }
+                const donationAmount = amount + ' рублей';
+                showNotification(`${name}, спасибо за ${period.toLowerCase()}ю помощь в размере ${donationAmount}! Ваша поддержка меняет жизни.`);
+                form.reset();
+            }
+        });
+    });
+
+    const amountButtons = document.querySelectorAll('.amounts button[data-amount]');
+    const customAmountInput = document.getElementById('customAmount');
+    
+    amountButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const amount = this.getAttribute('data-amount');
+            if(customAmountInput) {
+                customAmountInput.value = amount;
+                this.style.background = '#4caf50';
+                this.style.color = 'white';
+                setTimeout(() => {
+                    this.style.background = '#e8f5e9';
+                    this.style.color = '#2e8b57';
+                }, 200);
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
